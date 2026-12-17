@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бұлттық технологиялар — 73 сұрақ шпорасы</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #25334a;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --term: #fbbf24;
+    --term-bg: rgba(251, 191, 36, 0.12);
+    --border: #334155;
+    --num-bg: #0284c7;
+    --num-text: #ffffff;
+  }
+
+  body.light {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-hover: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --term: #b45309;
+    --term-bg: rgba(245, 158, 11, 0.14);
+    --border: #e2e8f0;
+    --num-bg: #0284c7;
+    --num-text: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 80px;
+  }
+
+  /* Scroll progress bar */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    z-index: 1000;
+    transition: width 0.08s linear;
+  }
+
+  /* Sticky header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+
+  body.light header {
+    background: rgba(248, 250, 252, 0.92);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .title span {
+    color: var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #search-input {
+    flex: 1;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    outline: none;
+  }
+
+  #search-input:focus {
+    border-color: var(--accent);
+  }
+
+  #count-badge {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Quick jump chips */
+  .jump-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .jump-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Main list */
+  main {
+    max-width: 860px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  body.compact main {
+    gap: 6px;
+  }
+
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    scroll-margin-top: 132px;
+    transition: border-color 0.15s;
+  }
+
+  body.compact .qa-card {
+    padding: 9px 12px;
+    border-radius: 8px;
+  }
+
+  .qa-card:hover {
+    border-color: var(--accent);
+  }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  body.compact .q-head {
+    margin-bottom: 4px;
+  }
+
+  .q-num {
+    background: var(--num-bg);
+    color: var(--num-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .q-text {
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  body.compact .q-text {
+    font-size: 0.9rem;
+  }
+
+  .a-text {
+    font-size: 0.93rem;
+    line-height: 1.58;
+    color: var(--text);
+    padding-left: 38px;
+    opacity: 0.95;
+  }
+
+  body.compact .a-text {
+    font-size: 0.86rem;
+    line-height: 1.48;
+    padding-left: 0;
+  }
+
+  .term {
+    color: var(--term);
+    background: var(--term-bg);
+    padding: 0 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .section-divider {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    padding: 12px 4px 2px;
+    border-bottom: 1px dashed var(--border);
+    scroll-margin-top: 132px;
+  }
+
+  /* Empty state */
+  #empty-state {
+    display: none;
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Floating buttons */
+  .fab-group {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 950;
+  }
+
+  .fab {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--num-bg);
+    color: #fff;
+    border: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .fab:hover {
+    transform: scale(1.08);
+  }
+  #to-top {
+    opacity: 0;
+    pointer-events: none;
+  }
+  #to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 600px) {
+    .a-text {
+      padding-left: 0;
+    }
+    .qa-card {
+      padding: 12px 13px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="top-row">
+      <div class="title">Бұлттық технологиялар <span>— 73 шпора</span></div>
+      <div class="controls">
+        <button class="btn" id="compact-btn" title="Ықшам режим">Ықшам</button>
+        <button class="btn" id="theme-btn" title="Тақырыпты ауыстыру">Жарық</button>
+      </div>
+    </div>
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Сұрақ, нөмір немесе термин бойынша іздеу (мысалы: Docker, IAM, 42)..." autocomplete="off">
+      <span id="count-badge">73 / 73</span>
+    </div>
+    <div class="jump-row">
+      <a class="chip" href="#sec-1">1–23</a>
+      <a class="chip" href="#sec-2">24–46</a>
+      <a class="chip" href="#sec-3">47–68</a>
+      <a class="chip" href="#sec-4">69–73</a>
+      <a class="chip" href="#q-5">Docker</a>
+      <a class="chip" href="#q-8">Kubernetes</a>
+      <a class="chip" href="#q-35">IaaS/PaaS/SaaS</a>
+      <a class="chip" href="#q-53">AWS</a>
+      <a class="chip" href="#q-62">Қауіпсіздік</a>
+    </div>
+  </div>
+</header>
+
+<main id="qa-list"></main>
+<div id="empty-state">Ештеңе табылмады. Іздеу сөзін өзгертіп көріңіз.</div>
+
+<div class="fab-group">
+  <button class="fab" id="to-top" title="Жоғарыға">↑</button>
+  <button class="fab" id="to-bottom" title="Төменге">↓</button>
+</div>
+
+<script>
+const data = [
+  { s: 1, title: "1-бет сұрақтары (1–23)", items: [
+    { n: 1, q: "Берілген тапсырмаға сәйкес қолайлы бұлтты платформаны таңдау арқылы мәселені шешіңіз.", a: "Ең алдымен жобаға не керек екенін анықтап аламыз: бюджет, жүктеме және қолданатын технология. Егер ауқымды веб-сервис болса — <span class='term'>AWS</span>, корпоративтік жүйелер мен Windows ортасы болса — <span class='term'>Microsoft Azure</span>, ал Big Data, жасанды интеллект (ML) және <span class='term'>Kubernetes</span> үшін — <span class='term'>Google Cloud (GCP)</span> таңдаған дұрыс. Шағын сайттарға <span class='term'>DigitalOcean</span> немесе <span class='term'>Render</span> сияқты жеңіл платформалар жеткілікті." },
+    { n: 2, q: "Бұлтты архитектураның негізгі компоненттерін пайдаланып, қарапайым бұлтты жүйенің құрылымын көрсетіңіз.", a: "Қарапайым жүйе 5 қабаттан тұрады: алдымен пайдаланушы көретін <span class='term'>Frontend</span> (браузер не мобильді қосымша), одан кейін сұраныстарды қабылдайтын желі мен <span class='term'>API Gateway</span>, негізгі логиканы орындайтын <span class='term'>Backend</span> (виртуалды машина не контейнер), ақпаратты сақтайтын <span class='term'>Database / Storage</span>, және бәрін қорғап-бақылап отыратын <span class='term'>IAM</span> мен мониторинг." },
+    { n: 3, q: "Клиент пен сервер арасындағы деректер алмасу үдерісін көрсетіңіз.", a: "Пайдаланушы браузерде сайтты ашқанда, алдымен <span class='term'>DNS</span> арқылы сервердің IP-мекенжайы табылады. Сосын қауіпсіздік үшін <span class='term'>HTTPS (TLS)</span> байланысы орнатылады. Клиент серверге <span class='term'>HTTP-сұраныс</span> (мысалы, GET немесе POST) жібереді, сервер оны өңдеп, керек болса деректер базасына барады да, соңында клиентке <span class='term'>JSON</span> форматында жауап пен статус-код (мысалы, 200 OK) қайтарады." },
+    { n: 4, q: "Бұлтты платформаға көшу кезінде туындайтын деректерді тасымалдау мәселесін шешіңіз.", a: "Деректерді көшіргенде интернет баяу болуы, файлдар жоғалуы немесе жүйе тоқтап қалуы (<span class='term'>downtime</span>) мүмкін. Мұны шешу үшін деректерді шифрланған арна (<span class='term'>VPN</span>, <span class='term'>AWS Direct Connect</span>) арқылы жібереді. Егер дерек өте көп (терабайттап) болса, провайдердің арнайы физикалық құрылғысына (мысалы, <span class='term'>AWS Snowball</span>) жазып жібереді де, соңында <span class='term'>репликация</span> арқылы синхрондайды." },
+    { n: 5, q: "Docker көмегімен қарапайым қосымшаны контейнерге орналастыру тәсілін қолданыңыз.", a: "Өте қарапайым: 3 қадам жасаймыз. 1) Жоба папкасына <span class='term'>Dockerfile</span> ашып, қандай орта мен файлдар керек екенін жазамыз (<span class='term'>FROM</span>, <span class='term'>COPY</span>, <span class='term'>RUN</span>, <span class='term'>CMD</span>). 2) Терминалда образды жинаймыз: <span class='term'>docker build -t my-app .</span> 3) Контейнерді іске қосамыз: <span class='term'>docker run -d -p 8080:80 my-app</span>. Осылайша қосымша кез келген компьютерде бірдей жұмыс істейді." },
+    { n: 6, q: "Бұлтты технологияларды пайдаланып, файлдарды интернет арқылы сақтау мәселесін шешіңіз.", a: "Файлдарды компьютердің дискісінде емес, <span class='term'>объектілік қоймада</span> (<span class='term'>AWS S3</span>, <span class='term'>Google Cloud Storage</span>) немесе дайын бұлтты дискілерде (<span class='term'>Google Drive</span>, <span class='term'>OneDrive</span>) сақтаймыз. Олар <span class='term'>API</span> не браузер арқылы жүктеледі, бірнеше дата-орталықта резервтеліп сақталады және сілтеме арқылы кез келген құрылғыдан ашыла береді." },
+    { n: 7, q: "Бұлтты платформаларға көшу (миграция) үдерісі туралы жазыңыз.", a: "<span class='term'>Бұлтты миграция</span> дегеніміз — компанияның серверлерін, бағдарламаларын және деректерін өз кеңсесіндегі темірден (<span class='term'>On-Premises</span>) бұлтты ортаға көшіру. Іс жүзінде бұл <span class='term'>6R</span> тәсілімен жасалады: мысалы, <span class='term'>Rehost</span> (ештеңе өзгертпей көшіру), <span class='term'>Replatform</span> (сәл оңтайландыру) немесе <span class='term'>Refactor</span> (кодты бұлтқа сай қайта жазу)." },
+    { n: 8, q: "Kubernetes платформасының мақсаты мен мүмкіндіктерін анықтаңыз.", a: "Контейнерлер 1–2 емес, жүздеп кеткенде оларды қолмен басқару мүмкін емес. Сол үшін <span class='term'>Kubernetes</span> (K8s) керек. Ол <span class='term'>жүктемені теңестіреді</span> (<span class='term'>Load Balancing</span>), құлап қалған контейнерді өзі қайта қосады (<span class='term'>Self-healing</span>), трафик өскенде контейнер санын көбейтеді (<span class='term'>Auto-scaling</span>) және жүйені тоқтатпай жаңартады (<span class='term'>Rolling Updates</span>)." },
+    { n: 9, q: "Бұлттағы автоматтандыру ұғымы туралы жазыңыз.", a: "<span class='term'>Бұлттағы автоматтандыру</span> — сервер ашу, желі баптау, бекап жасау сияқты жұмыстарды адам қолмен басып отырмай, скрипт пен арнайы құралдарға тапсыру. Бүгінде мұны <span class='term'>Infrastructure as Code (IaC)</span> тәсілімен <span class='term'>Terraform</span> немесе <span class='term'>Ansible</span> арқылы код жазып орындайды." },
+    { n: 10, q: "Бұлтты оркестрациялау үдерісін түсіндіріңіз.", a: "Егер автоматтандыру бір ғана әрекетті орындаса, <span class='term'>оркестрация</span> — көптеген контейнер мен сервисті бір оркестр сияқты үйлестіріп басқару. Ол қай контейнер қай серверде тұруы керегін, бір-бірімен қалай байланысатынын және қай ретпен іске қосылатынын бақылайды (мысалы, <span class='term'>Kubernetes</span>)." },
+    { n: 11, q: "Бұлтта деректерді сақтау тәсілдерін анықтаңыз.", a: "Негізгі үш тәсіл бар: 1) <span class='term'>Блоктық сақтау (Block Storage)</span> — өте жылдам виртуалды диск, деректер базасына жақсы (AWS EBS). 2) <span class='term'>Файлдық сақтау (File Storage)</span> — кәдімгі папкалар жүйесі, бірнеше серверге ортақ (AWS EFS). 3) <span class='term'>Объектілік сақтау (Object Storage)</span> — фото, видео, бекаптарға арналған шексіз қойма (AWS S3)." },
+    { n: 12, q: "Бұлтты қоймалардың негізгі түрлері туралы жазыңыз.", a: "Қолжетімділігіне қарай үшке бөлінеді: <span class='term'>Public Cloud</span> (жалпыға ортақ — мысалы, Google Drive, AWS S3), <span class='term'>Private Cloud</span> (тек бір компанияның ішінде ғана тұратын жеке қойма) және <span class='term'>Hybrid Cloud</span> (құпия деректер жеке бұлтта, ал қалғаны жалпы бұлтта сақталатын аралас түр)." },
+    { n: 13, q: "Бұлтты технологиялардың бизнес саласында қолданылуын түсіндіріңіз.", a: "Бизнес үшін бұлт — ең алдымен үнем мен жылдамдық. Қымбат сервер сатып алудың қажеті жоқ. Компаниялар бұлтта <span class='term'>CRM / ERP</span> жүйелерін, бухгалтерияны, интернет-дүкендерді, үлкен деректер аналитикасын (<span class='term'>Big Data</span>) және қызметкерлердің қашықтан жұмыс істеуін ұйымдастырады." },
+    { n: 14, q: "Күнделікті өмірде қолданылатын бұлтты сервистерді анықтаңыз.", a: "Біз бұлтты күн сайын қолданамыз, тек байқай бермейміз: файл сақтауға — <span class='term'>Google Drive</span>, <span class='term'>iCloud</span>, <span class='term'>Яндекс Диск</span>; сөйлесуге — <span class='term'>Telegram</span>, <span class='term'>WhatsApp</span>, <span class='term'>Gmail</span>; құжат жазуға — <span class='term'>Google Docs</span>, <span class='term'>Microsoft 365</span>; видео мен музыкаға — <span class='term'>YouTube</span>, <span class='term'>Netflix</span>, <span class='term'>Spotify</span>." },
+    { n: 15, q: "Бұлтты қызметтерді пайдалану кезіндегі шығындарды оңтайландыру жолдары туралы жазыңыз.", a: "Артық ақша кетпеуі үшін бос тұрған виртуалды машиналарды өшіру керек, ресурс өлшемін нақты жүктемеге лайықтау (<span class='term'>Rightsizing</span>), <span class='term'>Auto-scaling</span> қосу, ұзақ жобаларға жеңілдігі бар <span class='term'>Reserved Instances</span> алу және ескі файлдарды арзан архивтік қоймаға (<span class='term'>S3 Glacier</span>) ауыстыру керек." },
+    { n: 16, q: "Бұлтты ортадағы автоматтандыру ұғымын өз сөзіңізбен түсіндіріңіз және оның артықшылықтарын сипаттаңыз.", a: "Қарапайым тілмен айтқанда, бұл — қайталанатын IT жұмыстарды бағдарламаға «үйретіп қою». Мысалы, күн сайын түнде өзі бекап жасайды. Артықшылығы: уақыт үнемделеді, адам факторынан болатын қате азаяды, ал жаңа серверлер сағаттап емес, бірнеше секундта ашылады." },
+    { n: 17, q: "Автоматтандыру мен оркестрацияны салыстырыңыз, олардың ұқсастықтары мен айырмашылықтарын көрсетіңіз.", a: "Екеуінің де мақсаты бір — қол еңбегін азайтып, жұмысты жылдамдату. Айырмашылығы масштабында: <span class='term'>автоматтандыру</span> бір ғана нақты тапсырманы орындайды (мысалы, бір VM құру). Ал <span class='term'>оркестрация</span> ондаған осындай тапсырманы біріктіріп, бүкіл жүйенің үйлесімді жұмысын басқарады." },
+    { n: 18, q: "Бұлттық деректерді сақтау тәсілдерін топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "Үш топқа бөлінеді: 1) <span class='term'>Блоктық</span> — жылдам дискілер, мысалы <span class='term'>AWS EBS</span>, <span class='term'>Google Persistent Disk</span>. 2) <span class='term'>Файлдық</span> — ортақ қалталар, мысалы <span class='term'>AWS EFS</span>, <span class='term'>Azure Files</span>. 3) <span class='term'>Объектілік</span> — метадерекпен сақталатын объектілер, мысалы <span class='term'>Amazon S3</span>, <span class='term'>MinIO</span>." },
+    { n: 19, q: "Файлдық, блоктық және объектілік сақтау түрлерін салыстырыңыз, олардың ерекшеліктерін өз сөзіңізбен түсіндіріңіз.", a: "<span class='term'>Блоктық</span> деректі ұсақ бөліктерге бөліп сақтайды, сондықтан ең жылдам (ОЖ мен ДҚ-ға керемет). <span class='term'>Файлдық</span> кәдімгі компьютердегі папка-файл сияқты, бірнеше сервер бірге қолдана алады. <span class='term'>Объектілікте</span> папка иерархиясы жоқ — әр файлға ID мен метадерек беріліп, шексіз көлемде масштабталады." },
+    { n: 20, q: "Бұлтты технологиялардың бизнес пен күнделікті өмірдегі қолданылуын өз сөзіңізбен түсіндіріңіз және нақты мысалдар келтіріңіз.", a: "Бұлт арқылы ақпаратқа қай жерде жүрсең де қол жеткізесің. Күнделікті өмірде: телефондағы фотолардың <span class='term'>Google Photos</span> не <span class='term'>iCloud</span>-та сақталуы. Бизнесте: <span class='term'>Kaspi.kz</span> немесе <span class='term'>Netflix</span> сияқты сервистердің миллиондаған қолданушыға бір сәтте үздіксіз қызмет көрсетуі." },
+    { n: 21, q: "Жеке пайдаланушылар мен кәсіпорындар қолданатын бұлтты шешімдерді салыстырыңыз, олардың ұқсастықтары мен айырмашылықтарын көрсетіңіз.", a: "Екеуі де интернет арқылы жұмыс істейді. Бірақ жеке адам көбіне дайын <span class='term'>SaaS</span> сервистерін (Google Drive, Яндекс Музыка) тегін немесе арзан жазылыммен қолданады. Ал кәсіпорындарға <span class='term'>IaaS/PaaS</span>, қатаң қауіпсіздік, аудит, <span class='term'>SLA</span> кепілдігі және мыңдаған қызметкерге арналған ортақ басқару керек." },
+    { n: 22, q: "Бұлтты қызметтерді пайдалану кезінде шығындардың қалыптасуын өз сөзіңізбен түсіндіріңіз және шығын түрлерін топтастырыңыз.", a: "Бұлтта су мен жарық сияқты <span class='term'>Pay-as-you-go</span> (қанша қолдансаң, сонша төле) принципі жүреді. Негізгі 4 шығын түрі бар: 1) Есептеу (<span class='term'>Compute</span> — CPU/RAM сағаты), 2) Сақтау (<span class='term'>Storage</span> — гигабайттар), 3) Желі (<span class='term'>Egress traffic</span> — бұлттан шыққан дерек), 4) Қосымша сервистер (ДҚ, <span class='term'>API</span>)." },
+    { n: 23, q: "Виртуализация ұғымын өз сөзіңізбен түсіндіріңіз және оның бұлтты технологиялардағы маңызын сипаттаңыз.", a: "<span class='term'>Виртуализация</span> — бір қуатты физикалық серверді <span class='term'>гипервизор</span> арқылы бірнеше тәуелсіз виртуалды машиналарға (<span class='term'>VM</span>) бөліп тастау. Бұлтты технологиялар осының арқасында пайда болды: провайдер бір серверді жүздеген клиентке бөліп беріп, темірді барынша тиімді пайдаланады." }
+  ]},
+  { s: 2, title: "2-бет сұрақтары (24–46)", items: [
+    { n: 24, q: "Физикалық сервер мен виртуалды машинаның ұқсастықтары мен айырмашылықтарын көрсетіңіз және қолданылуына мысал келтіріңіз.", a: "Екеуінің де өз ОЖ-сі, процессоры, RAM-ы және IP-і болады. Айырмашылығы: физикалық сервер — нақты темір (қымбат, баяу жаңартылады), ал <span class='term'>виртуалды машина (VM)</span> — бағдарламалық эмуляция (бірнеше минутта құрылады, оңай көбейеді). Мысалы: банктің негізгі базасы — физикалық сервер, ал веб-сайт хостингі — VM." },
+    { n: 25, q: "Kubernetes ортасында бірнеше контейнерді басқару ретін көрсетіңіз.", a: "Алдымен контейнерлер ең кіші бірлік — <span class='term'>Pod</span>-қа біріктіріледі. Сосын <span class='term'>YAML</span> файлда қанша көшірме керегін <span class='term'>Deployment</span> арқылы жазамыз, ал желіге шығару үшін <span class='term'>Service</span> баптаймыз. Соңында <span class='term'>kubectl apply -f config.yaml</span> деп жібереміз — Master түйін оларды Worker түйіндерге өзі бөліп орналастырады." },
+    { n: 26, q: "Бұлтты ортадағы қайталанатын тапсырмаларды автоматтандыру үшін қажетті әрекеттерді реттеңіз.", a: "Реті мынадай: 1) Қайталанатын жұмысты табу (мысалы, бекап). 2) Құрал таңдау (<span class='term'>Terraform</span>, <span class='term'>Ansible</span>, <span class='term'>AWS Lambda</span>, <span class='term'>Cron</span>). 3) Скрипт немесе конфигурациялық код жазу. 4) Іске қосылатын уақыт/шартты (<span class='term'>Trigger</span>) қою. 5) Тестілеу және мониторинг қосу." },
+    { n: 27, q: "Kubernetes көмегімен контейнерлерді орналастыру және басқару тәсілдерін қолданыңыз.", a: "Екі тәсіл бар: <span class='term'>Декларативті</span> (ең дұрысы) — жүйенің қалаған күйін YAML файлда сипаттап, <span class='term'>kubectl apply -f app.yaml</span> командасын береміз. <span class='term'>Императивті</span> — тікелей терминалдан команда беру, мысалы <span class='term'>kubectl run nginx --image=nginx</span> немесе <span class='term'>kubectl scale deployment/app --replicas=5</span>." },
+    { n: 28, q: "Бұлттық қоймада файлдарды сақтау, жүктеу және бөлісу әрекеттерін орындау ретін көрсетіңіз.", a: "Қарапайым 5 қадам: қоймаға кіріп қажетті папканы (немесе <span class='term'>Bucket</span>) ашамыз → <span class='term'>Upload</span> арқылы файлды жүктейміз → файл мәзірінен <span class='term'>Share</span> басамыз → құқығын таңдаймыз (тек көру не өңдеу) → дайын сілтемені көшіріп жібереміз." },
+    { n: 29, q: "Бұлттық қоймадағы деректерді сақтау түрлерін қолданыңыз және қажетті сақтау тәсілін таңдаңыз.", a: "Міндетіне қарай таңдаймыз: <span class='term'>MySQL/PostgreSQL</span> сияқты деректер базасына жылдам <span class='term'>Block Storage</span> керек; бірнеше сервер бірге ашатын құжаттарға <span class='term'>File Storage</span> қолайлы; ал сурет, видео, архив пен бекаптарға <span class='term'>Object Storage (S3)</span> таңдаған дұрыс." },
+    { n: 30, q: "Кәсіпорын жұмысын жеңілдету үшін бұлтты шешімдерді қолданыңыз және олардың тиімділігін көрсетіңіз.", a: "Кәсіпорында құжат айналымына <span class='term'>Google Workspace / Microsoft 365</span>, клиенттермен жұмысқа <span class='term'>CRM (Salesforce, Bitrix24)</span>, бухгалтерияға <span class='term'>бұлтты 1С</span> қолданамыз. Нәтижесінде IT шығындар 30–40%-ға азайып, қызметкерлер қашықтан да бірдей тиімді жұмыс істей береді." },
+    { n: 31, q: "Күнделікті өмірде бұлтты сервистерді пайдалану арқылы ақпарат алмасу мәселесін шешіңіз.", a: "Ауыр видео немесе архивті мессенджермен жіберу қиын болғанда, оны <span class='term'>Google Drive</span> немесе <span class='term'>Яндекс Диск</span>-ке жүктеп, тек сілтемесін жібереміз. Ал курстық жұмыс не презентацияны бірлесіп жазу үшін <span class='term'>Google Docs</span> сілтемесін бөліскен өте ыңғайлы." },
+    { n: 32, q: "Бұлтты қызметтерге жұмсалатын шығындарды азайту жолдарын көрсетіңіз.", a: "<span class='term'>Auto-scaling</span> қосу, тестілік серверлерді түнде және демалыста автоматты өшіру, қысқа есептеулерге арзан <span class='term'>Spot/Preemptible</span> инстанстарды пайдалану және ескі резервтік көшірмелерді дер кезінде тазалап отыру арқылы бюджетті жақсы үнемдеуге болады." },
+    { n: 33, q: "Microsoft Azure және Google Cloud бұлтты платформалар туралы жазыңыз.", a: "<span class='term'>Microsoft Azure</span> — Windows Server, Active Directory, .NET және гибридті бұлттармен мінсіз жұмыс істейтін корпоративтік платформа. Ал <span class='term'>Google Cloud (GCP)</span> Google-дың өз инфрақұрылымында құрылған, сондықтан <span class='term'>BigQuery (Big Data)</span>, <span class='term'>Vertex AI</span> және <span class='term'>Kubernetes (GKE)</span> жағынан өте күшті." },
+    { n: 34, q: "AWS, Microsoft Azure және Google Cloud платформаларында тіркелу тәртібін түсіндіріңіз.", a: "Үшеуінде де процесс бірдей: ресми сайтта аккаунт ашамыз (Email + құпиясөз) → жеке не бизнес деректерді толтырамыз → банк картасын байлаймыз (тексеру үшін ~1$ алып, қайтарады) → телефонды SMS арқылы растап, <span class='term'>Free Tier</span> тегін сынақ кезеңін қосамыз." },
+    { n: 35, q: "AWS, Microsoft Azure және Google Cloud платформаларындағы IaaS, PaaS және SaaS қызмет көрсету модельдерін түсіндіріңіз.", a: "<span class='term'>IaaS</span> (инфрақұрылым — өзің баптайсың): AWS EC2, Azure VMs, Google Compute Engine. <span class='term'>PaaS</span> (платформа — тек код жазасың): AWS Elastic Beanstalk, Azure App Service, Google App Engine. <span class='term'>SaaS</span> (дайын бағдарлама): AWS WorkDocs, Microsoft 365, Google Workspace." },
+    { n: 36, q: "Бұлтты қызметтерді ұсыну модельдерінің негізгі ерекшеліктерін анықтаңыз.", a: "<span class='term'>IaaS</span> — бақылау мен икемділік ең жоғары, бірақ ОЖ-ні өзің қарайсың. <span class='term'>PaaS</span> — сервермен бас ауыртпай, бағдарламашылар тек кодқа көңіл бөледі. <span class='term'>SaaS</span> — ештеңе орнатпай-ақ браузерден дайын күйінде қолдана бересің." },
+    { n: 37, q: "Бұлтты архитектура ұғымы туралы жазыңыз.", a: "<span class='term'>Бұлтты архитектура</span> — бұлтты жүйедегі барлық бөліктердің (сервер, желі, қойма, гипервизор, бағдарламалар) бір-бірімен қалай байланысып, қалай жұмыс істейтінін көрсететін жалпы құрылым." },
+    { n: 38, q: "Бұлтты шешімдердің негізгі компоненттерін түсіндіріңіз.", a: "Негізі 4 бөлік: <span class='term'>Frontend</span> (қолданушы көретін интерфейс), <span class='term'>Backend</span> (серверлер мен деректер базасы), <span class='term'>Cloud Delivery</span> (IaaS/PaaS/SaaS модельдері) және екеуін жалғап тұратын жоғары жылдамдықты <span class='term'>желі (Network)</span>." },
+    { n: 39, q: "Танымал бұлтты платформаларды топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "1) Жаһандық гиперскейлерлер: <span class='term'>AWS</span>, <span class='term'>Microsoft Azure</span>, <span class='term'>Google Cloud</span>. 2) Орташа/аймақтық бұлттар: <span class='term'>DigitalOcean</span>, <span class='term'>Yandex Cloud</span>, <span class='term'>Alibaba Cloud</span>, <span class='term'>Oracle Cloud</span>. 3) Дайын <span class='term'>SaaS</span> платформалар: <span class='term'>Salesforce</span>, <span class='term'>Microsoft 365</span>, <span class='term'>Google Workspace</span>." },
+    { n: 40, q: "Әрбір бұлтты қызмет көрсету моделіне нақты өмірден мысал келтіріңіз және қолданылу ерекшеліктерін тұжырымдаңыз.", a: "<span class='term'>IaaS</span> (AWS EC2) — компания өзінің ерекше баптауы бар серверін жалдайды (толық бақылау). <span class='term'>PaaS</span> (Heroku / App Engine) — стартап кодын тікелей жүктеп іске қосады (жылдам әзірлеу). <span class='term'>SaaS</span> (Gmail / Zoom) — қолданушы дайын сервиске кіреді (орнатусыз қолдану)." },
+    { n: 41, q: "Бұлтты архитектура ұғымын өз сөзіңізбен түсіндіріңіз және оның негізгі компоненттерін атаңыз.", a: "Қарапайым айтқанда, бұл бұлтты жүйенің «сызбасы»: сенің экраныңдағы батырмадан бастап, алыстағы дата-орталықтағы серверге дейін сұраныс қалай жүретінін көрсетеді. Негізгі компоненттері: <span class='term'>Frontend</span>, <span class='term'>Backend</span>, <span class='term'>Storage</span>, <span class='term'>Network</span> және қауіпсіздік жүйесі." },
+    { n: 42, q: "Бұлтты архитектураның клиенттік және серверлік бөліктерін салыстырыңыз, олардың қызметіндегі айырмашылықтарды көрсетіңіз.", a: "<span class='term'>Клиенттік бөлік (Frontend)</span> — пайдаланушы көретін жағы (сайт, қосымша). Оның міндеті — ақпаратты әдемі көрсетіп, сұраныс жіберу. <span class='term'>Серверлік бөлік (Backend)</span> — көрінбейтін «миы». Ол есептейді, деректі сақтайды және қауіпсіздікті тексереді." },
+    { n: 43, q: "Бұлтты платформаға көшу үдерісін өз сөзіңізбен түсіндіріңіз және оның негізгі кезеңдерін топтастырыңыз.", a: "Бұл — ескі локальді серверлерден заманауи бұлтқа көшу. Негізгі 4 кезеңнен өтеді: 1) <span class='term'>Аудит және жоспарлау</span> (не бар, бюджет қанша), 2) <span class='term'>Дайындық</span> (бұлт архитектурасын сызу), 3) <span class='term'>Миграция</span> (деректерді кезең-кезеңімен көшіру), 4) <span class='term'>Тестілеу және оңтайландыру</span>." },
+    { n: 44, q: "Docker мен Kubernetes технологияларының ұқсастықтары мен айырмашылықтарын көрсетіңіз, олардың қолданылуына мысал келтіріңіз.", a: "Екеуі де контейнеризацияға жатады. <span class='term'>Docker</span> — қосымшаны контейнерге орап, іске қосатын құрал. <span class='term'>Kubernetes</span> — сол контейнерлер жүздеген серверде қатар жүргенде бәрін басқаратын оркестратор. Мысалы: әзірлеуші ноутбукте Docker-мен жинайды, ал продакшнда Kubernetes басқарады." },
+    { n: 45, q: "Бұлтты технологияларды пайдаланып, файлдарды интернет арқылы сақтау мәселесін шешіңіз.", a: "Файлдарды <span class='term'>Google Drive</span>, <span class='term'>OneDrive</span> немесе <span class='term'>AWS S3</span> сияқты бұлтты қоймаларға жүктейміз. Деректер автоматты резервтеледі, құрылғың бұзылып қалса да жоғалмайды, ал кез келген жерден интернет пен сілтеме арқылы ашыла береді." },
+    { n: 46, q: "Танымал бұлтты платформалардың бірінде тіркелу қадамдарын қолданыңыз және тіркелу ретін көрсетіңіз.", a: "<span class='term'>Google Cloud Platform</span> мысалында: 1) <span class='term'>console.cloud.google.com</span> сайтына Google аккаунтпен кіреміз. 2) «Get started for free» басамыз. 3) Елді (Қазақстан) таңдап, шарттарға келісеміз. 4) Төлем профилі мен банк картасын енгіземіз. 5) «Start my free trial» басып, 300$ тегін несие аламыз." }
+  ]},
+  { s: 3, title: "3-бет сұрақтары (47–68)", items: [
+    { n: 47, q: "Бұлтты ортада жаңа пайдаланушы тіркелгісін құру жолдарын көрсетіңіз.", a: "Бұл <span class='term'>IAM (Identity and Access Management)</span> сервисінде жасалады: консольде IAM-ге кіріп → <span class='term'>Create User</span> басамыз → атын және кіру түрін (консоль не <span class='term'>API keys</span>) таңдаймыз → қажетті рөлдер мен құқықтарды (<span class='term'>Policies</span>) береміз → уақытша құпиясөз немесе кілт генерациялаймыз." },
+    { n: 48, q: "Бұлтты қызмет көрсету моделіне сәйкес қажетті ресурстарды реттеңіз.", a: "<span class='term'>IaaS</span> болса: VM (CPU/RAM), <span class='term'>VPC</span> желісі, IP, дискілер және <span class='term'>Firewall</span> баптаймыз. <span class='term'>PaaS</span> болса: тек <span class='term'>Runtime</span> (Python, Node.js), авто-масштабтау және ДҚ байланысын реттейміз. <span class='term'>SaaS</span> болса: тек қолданушы аккаунттары мен лицензия санын белгілейміз." },
+    { n: 49, q: "Microsoft Azure жүйесінде виртуалды машинаны құру және іске қосу әрекеттерін реттеңіз.", a: "Azure Portal-да <span class='term'>Virtual Machines → Create</span> басамыз → <span class='term'>Resource Group</span>, VM аты мен аймақты (Region) жазамыз → ОЖ образын (Ubuntu/Windows) және өлшемін (vCPU/RAM) таңдаймыз → SSH кілт не құпиясөз қоямыз → қажетті порттарды (22, 80) ашып, <span class='term'>Review + create</span> басамыз." },
+    { n: 50, q: "Виртуалды машинаның ресурстарын басқару үшін қажетті параметрлерді қолданыңыз.", a: "Негізгі 5 параметр: <span class='term'>vCPU</span> (процессор қуаты), <span class='term'>RAM</span> (жедел жады), <span class='term'>Disk Size/Type</span> (SSD/HDD көлемі мен жылдамдығы), <span class='term'>Network Bandwidth</span> (желі өткізу қабілеті) және <span class='term'>Auto-scaling / кесте</span> (жүктемеге қарай көбейту немесе өшіру)." },
+    { n: 51, q: "Виртуалды машиналардың негізгі қызметтері мен мүмкіндіктерін анықтаңыз.", a: "Олар бір физикалық серверде бірнеше оқшауланған ОЖ жүргізуге мүмкіндік береді. Басты мүмкіндіктері: <span class='term'>Snapshot</span> (жүйе күйін сақтап, қалпына келтіру), жылдам клондау, RAM/CPU-ды оңай арттыру және тоқтаусыз басқа серверге көшіру (<span class='term'>Live Migration</span>)." },
+    { n: 52, q: "AWS, Microsoft Azure және Google Cloud платформаларындағы бұлтты шешімдерді интеграциялау үдерісі туралы жазыңыз.", a: "Әртүрлі бұлтты сервистерді бір жүйеге қосу үшін <span class='term'>REST API</span>, <span class='term'>Webhooks</span>, хабарламалар кезектері (<span class='term'>AWS SQS</span>, <span class='term'>Azure Service Bus</span>, <span class='term'>Google Pub/Sub</span>) және оркестрация құралдары (<span class='term'>AWS Step Functions</span>, <span class='term'>Azure Logic Apps</span>) қолданылады." },
+    { n: 53, q: "Amazon Web Services платформасының негізгі қызметтерін түсіндіріңіз.", a: "Ең негізгі 5 сервис: <span class='term'>Amazon EC2</span> (виртуалды серверлер), <span class='term'>Amazon S3</span> (объектілік файл қоймасы), <span class='term'>Amazon RDS</span> (басқарылатын реляциялық ДҚ: MySQL, PostgreSQL), <span class='term'>AWS Lambda</span> (серверсіз код іске қосу — Serverless) және <span class='term'>Amazon VPC</span> (оқшауланған жеке желі)." },
+    { n: 54, q: "Бұлтты провайдерлердің қызметтері мен міндеттерін анықтаңыз.", a: "Провайдерлер есептеу қуатын, қойманы, желі мен ЖИ құралдарын жалға береді. Ал <span class='term'>Ортақ жауапкершілік моделі</span> бойынша олар дата-орталықтың физикалық қауіпсіздігіне, темірдің үздіксіз жұмысына (<span class='term'>SLA 99.9%+</span>) және гипервизор мен базалық желіге жауап береді." },
+    { n: 55, q: "Бұлтты технологиялардағы ақпараттық қауіпсіздік ұғымын анықтаңыз.", a: "<span class='term'>Cloud Security</span> — бұлттағы деректерді, қосымшаларды және инфрақұрылымды кибершабуылдардан, деректердің таралып кетуінен және рұқсатсыз кіруден қорғауға арналған технологиялар, ережелер мен бақылау шараларының жиынтығы." },
+    { n: 56, q: "Бұлтты технологиялардың болашағы мен киберқауіпсіздіктің даму бағыттарын түсіндіріңіз.", a: "Бұлттың болашағы — <span class='term'>AI-as-a-Service</span> (бұлттағы ЖИ), <span class='term'>Edge Computing</span> (деректі құрылғыға жақын өңдеу), <span class='term'>Multi-cloud</span> және <span class='term'>Serverless</span>. Ал киберқауіпсіздік <span class='term'>Zero Trust</span> (нөлдік сенім) архитектурасына, ЖИ-мен қауіп анықтауға және кванттық шифрлауға қарай дамиды." },
+    { n: 57, q: "Бұлтты шешімдерді интеграциялау ұғымын өз сөзіңізбен түсіндіріңіз және оның қажеттілігін мысал арқылы көрсетіңіз.", a: "Бұл — бөлек тұрған бағдарламалардың бір-бірімен автоматты сөйлесуі. Мысалы: клиент интернет-дүкеннен тауар алғанда, тапсырыс автоматты түрде бұлтты <span class='term'>1С</span>-ке және SMS сервисіне түседі. Интеграция болмаса, менеджер бәрін қолмен көшіріп отырар еді." },
+    { n: 58, q: "Amazon Web Services ортасындағы әртүрлі бұлтты қызметтердің өзара байланысын түсіндіріңіз және интеграцияның артықшылықтарын тұжырымдаңыз.", a: "Мысалы, қолданушы суретті <span class='term'>Amazon S3</span>-ке жүктейді → бұл оқиға автоматты түрде <span class='term'>AWS Lambda</span>-ны оятады → Lambda суретті сығып, метадерегін <span class='term'>DynamoDB</span>-ге жазады. Артықшылығы: адам араласпайтын, жылдам әрі ақаусыз автоматты тізбек." },
+    { n: 59, q: "Бұлтты провайдер ұғымын өз сөзіңізбен түсіндіріңіз және танымал провайдерлерді топтастырыңыз.", a: "<span class='term'>Бұлтты провайдер (CSP)</span> — өз дата-орталықтарындағы сервер мен бағдарламаларды интернет арқылы жалға беретін компания. Топтары: гиперскейлерлер (<span class='term'>AWS, Azure, GCP</span>), орта бизнеске арналғандар (<span class='term'>DigitalOcean, Vultr, Akamai/Linode</span>) және корпоративтік (<span class='term'>IBM Cloud, Oracle Cloud</span>)." },
+    { n: 60, q: "Бұлтты шешімді таңдау кезінде ескерілетін негізгі факторларды топтастырыңыз және әрқайсысына мысал келтіріңіз.", a: "4 басты фактор: 1) <span class='term'>Қауіпсіздік және заң</span> (мысалы, ҚР дербес деректерді ел ішінде сақтау талабы). 2) <span class='term'>Бюджет</span> (стартапқа Free Tier-і бар GCP). 3) <span class='term'>Өнімділік / Latency</span> (қолданушыға жақын дата-орталық). 4) <span class='term'>Технологиялық үйлесімділік</span> (.NET жобасына Azure)." },
+    { n: 61, q: "Бұлтты инфрақұрылым құру кезеңдерін өз сөзіңізбен түсіндіріңіз және оның негізгі компоненттерін топтастырыңыз.", a: "Кезеңдері: талаптарды жобалау → желілік орта (<span class='term'>VPC</span>) құру → серверлер мен ДҚ-ны орналастыру → қауіпсіздік (<span class='term'>Firewall, IAM</span>) пен мониторингті қосу. Негізгі компоненттері: <span class='term'>Compute</span>, <span class='term'>Networking</span>, <span class='term'>Storage</span> және <span class='term'>Management</span>." },
+    { n: 62, q: "Бұлтты ортадағы ақпараттық қауіпсіздіктің негізгі қауіптерін топтастырыңыз және олардан қорғану тәсілдеріне мысал келтіріңіз.", a: "Деректің таралуы (<span class='term'>Data Breach</span>) → <span class='term'>AES-256 / TLS</span> шифрлау. Аккаунтты бұзу → <span class='term'>MFA</span> қосу. Қате баптау (<span class='term'>Misconfiguration</span>, мысалы ашық S3) → аудит пен <span class='term'>Least Privilege</span>. <span class='term'>DDoS</span> шабуыл → <span class='term'>AWS Shield</span> немесе <span class='term'>Cloudflare</span> қолдану." },
+    { n: 63, q: "Бұлттық технологиялардағы жасанды интеллект мүмкіндіктерін өз сөзіңізбен түсіндіріңіз және олардың болашақтағы қолданылуына мысал келтіріңіз.", a: "Қымбат GPU сервер алмай-ақ, бұлттағы дайын ЖИ модельдерін <span class='term'>API</span> арқылы қолдануға болады (мәтін, сурет, дауыс тану). Болашақта медицинада рентгенді секундта талдауға, ал көлікте пилотсыз автокөліктерді нақты уақытта басқаруға кеңінен қолданылады." },
+    { n: 64, q: "Бұлтты технологиялардың болашағы мен киберқауіпсіздіктің даму бағыттарын салыстырыңыз, олардың өзара байланысын түсіндіріп, қорытынды тұжырымдаңыз.", a: "Деректер бұлтқа көшкен сайын шабуылдар да көбейеді, сондықтан бұлт пен киберқауіпсіздік егіз сияқты қатар дамиды. Қорытынды: болашақта қауіпсіздік бөлек қосымша емес, жүйенің негізгі іргетасы (<span class='term'>Security by Design</span>) болады және оны ЖИ өзі қорғайды." },
+    { n: 65, q: "Бірнеше бұлтты қызметті өзара байланыстыру арқылы интеграциялау мәселесін шешіңіз.", a: "Әртүрлі сервистерді (мысалы, Google Forms + Google Sheets + Telegram Bot) байланыстыру үшін <span class='term'>API Gateway</span>, <span class='term'>Webhooks</span> немесе <span class='term'>Zapier, Make, n8n</span> сияқты интеграторлар қолданылады. Бірінші сервисте оқиға болғанда, дерек <span class='term'>JSON</span> түрінде екінші сервиске өтеді." },
+    { n: 66, q: "Amazon Web Services қызметтерін пайдаланып, деректерді сақтау және өңдеу үдерісін ұйымдастыру ретін көрсетіңіз.", a: "4 қадамдық тізбек: 1) Шикі деректі <span class='term'>Amazon S3</span>-ке жинау. 2) <span class='term'>AWS Glue</span> не <span class='term'>AWS Lambda</span> арқылы тазалап-түрлендіру (<span class='term'>ETL</span>). 3) Дайын деректі <span class='term'>Amazon RDS</span> немесе <span class='term'>Redshift</span>-ке сақтау. 4) <span class='term'>Amazon QuickSight</span> арқылы график пен дашборд шығару." },
+    { n: 67, q: "Бұлтты провайдерді таңдау кезінде қажетті қызметтер мен ресурстарды реттеңіз.", a: "Мына ретпен тексереміз: <span class='term'>Compute</span> (VM саны, CPU/RAM) → <span class='term'>Storage</span> (SQL/NoSQL ДҚ және қойма көлемі) → <span class='term'>Network</span> (трафик, <span class='term'>CDN</span>, <span class='term'>Load Balancer</span>) → қосымша ML/AI сервистері → техникалық қолдау мен <span class='term'>SLA (99.9%)</span>." },
+    { n: 68, q: "Google Cloud Platform жүйесінде бұлтты жобаны құру және басқару тәсілдерін қолданыңыз.", a: "Жоба құру үшін консольде <span class='term'>Select a project → New Project</span> таңдаймыз (немесе <span class='term'>gcloud projects create my-project-id</span>). Басқарудың 3 жолы бар: веб-интерфейс (<span class='term'>GCP Console</span>), терминал (<span class='term'>Cloud SDK / gcloud CLI</span>) және әр жобаға бөлек <span class='term'>IAM</span> рөлдері мен бюджет лимитін қою." }
+  ]},
+  { s: 4, title: "4-бет сұрақтары (69–73)", items: [
+    { n: 69, q: "Бұлтты инфрақұрылымды құру үшін қажетті компоненттерді реттеңіз және олардың орналасу ретін көрсетіңіз.", a: "Іштен сыртқа қарай орналасу реті: 1) Оқшауланған желі (<span class='term'>VPC, Subnets</span>) → 2) Қауіпсіздік шекаралары (<span class='term'>Security Groups, Firewall, IAM</span>) → 3) ДҚ мен қоймалар (<span class='term'>Private Subnet</span>-те) → 4) Есептеу ресурстары (<span class='term'>VM, Kubernetes</span>) → 5) Ең сыртта сұраныс қабылдайтын <span class='term'>Load Balancer</span> және <span class='term'>DNS</span>." },
+    { n: 70, q: "Бұлтты инфрақұрылымның жұмысын басқару үшін қажетті ресурстарды қолданыңыз.", a: "Күнделікті басқаруға консоль / <span class='term'>CLI / API</span>, жүктеме мен қателерді көруге мониторинг (<span class='term'>AWS CloudWatch</span>, <span class='term'>Azure Monitor</span>, <span class='term'>Prometheus/Grafana</span>), инфрақұрылымды кодпен жазуға <span class='term'>IaC (Terraform, CloudFormation)</span> және сервер баптауға <span class='term'>Ansible</span> керек." },
+    { n: 71, q: "Бұлтты ортада ақпаратты қорғау үшін қауіпсіздік шараларын қолданыңыз және деректерді қорғау жолдарын көрсетіңіз.", a: "4 басты қадам: 1) <span class='term'>Шифрлау</span> — жолда (<span class='term'>SSL/TLS</span>) және дискіде (<span class='term'>KMS</span>). 2) <span class='term'>IAM + MFA</span> және рөлдік қолжетімділік (<span class='term'>RBAC</span>). 3) Деректер базасын интернеттен жасырып, <span class='term'>Private Subnet</span>-те ұстау. 4) Автоматты <span class='term'>Backup</span>-ты басқа аймаққа жасап отыру." },
+    { n: 72, q: "Бұлттық технологиялардағы жасанды интеллект құралдарын қолданып, деректерді өңдеу мәселесін шешіңіз.", a: "Құрылымдалмаған үлкен деректерді (скан, фото, пікір) бұлтты ЖИ-ге береміз: құжаттан мәтін оқуға — <span class='term'>AWS Textract</span> / <span class='term'>Google Vision AI</span>, ал клиент пікірінің көңіл-күйін талдауға — <span class='term'>Azure AI Language</span> / <span class='term'>Google Natural Language API</span> қолданамыз. Файлды бұлтқа жүктеп, API арқылы дайын нәтиже аламыз." },
+    { n: 73, q: "Бұлтты жүйедегі киберқауіпсіздікті қамтамасыз ету үшін қорғаныс шараларын реттеңіз және олардың орындалу ретін көрсетіңіз.", a: "Орындалу реті: 1) Аудит пен тәуекелді бағалау → 2) <span class='term'>IAM</span> баптау (Root-ты қорғау, <span class='term'>MFA</span>, <span class='term'>Least Privilege</span>) → 3) Желілік қорғаныс (<span class='term'>VPC</span>, <span class='term'>Security Groups</span>, <span class='term'>WAF</span>, DDoS) → 4) Барлық қойма мен арнаны шифрлау → 5) Үздіксіз мониторинг (<span class='term'>CloudTrail</span>), <span class='term'>Alerts</span> және бекапты тексеру." }
+  ]}
+];
+
+const listEl = document.getElementById('qa-list');
+const searchInput = document.getElementById('search-input');
+const countBadge = document.getElementById('count-badge');
+const emptyState = document.getElementById('empty-state');
+const progressBar = document.getElementById('progress-bar');
+const toTop = document.getElementById('to-top');
+const toBottom = document.getElementById('to-bottom');
+const themeBtn = document.getElementById('theme-btn');
+const compactBtn = document.getElementById('compact-btn');
+
+// Render all 73 Q&As
+function render() {
+  let html = '';
+  data.forEach(sec => {
+    html += `<div class="section-divider" id="sec-${sec.s}">${sec.title}</div>`;
+    sec.items.forEach(item => {
+      html += `
+        <article class="qa-card" id="q-${item.n}" data-sec="${sec.s}" data-num="${item.n}">
+          <div class="q-head">
+            <span class="q-num">${item.n}</span>
+            <div class="q-text">${item.q}</div>
+          </div>
+          <div class="a-text">${item.a}</div>
+        </article>`;
+    });
+  });
+  listEl.innerHTML = html;
+}
+render();
+
+// Search filter
+const cards = Array.from(document.querySelectorAll('.qa-card'));
+const dividers = Array.from(document.querySelectorAll('.section-divider'));
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  const secVisible = {};
+
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const num = card.dataset.num;
+    const match = !q || text.includes(q) || num === q;
+    card.style.display = match ? '' : 'none';
+    if (match) {
+      visible++;
+      secVisible[card.dataset.sec] = true;
+    }
+  });
+
+  dividers.forEach(d => {
+    const secId = d.id.replace('sec-', '');
+    d.style.display = (!q || secVisible[secId]) ? '' : 'none';
+  });
+
+  countBadge.textContent = `${visible} / 73`;
+  emptyState.style.display = visible === 0 ? 'block' : 'none';
+});
+
+// Scroll progress & FAB visibility
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = `${pct}%`;
+  toTop.classList.toggle('show', scrollTop > 260);
+}, { passive: true });
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+toBottom.addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }));
+
+// Theme toggle
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  themeBtn.textContent = document.body.classList.contains('light') ? 'Қараңғы' : 'Жарық';
+});
+
+// Compact toggle
+compactBtn.addEventListener('click', () => {
+  document.body.classList.toggle('compact');
+  compactBtn.textContent = document.body.classList.contains('compact') ? 'Кең' : 'Ықшам';
+});
+</script>
+</body>
+</html>
